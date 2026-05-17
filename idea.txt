@@ -1,0 +1,267 @@
+# Chat Transcript: Benchmarks for ProgramBench
+
+## User
+
+find me all the relatable benches for programbench that might be really relevant for understanding programbench better and doing in those benches will help improve in this bench too
+
+## Aurelle
+
+> The user is asking about "ProgramBench" - a benchmark for programming/code. Let me search for this benchmark first to understand what it is, then find related benchmarks.
+
+> **Searched Papers**
+> 5 searches · 70 papers · Can Language Models Rebuild Programs From Scratch? - arXiv · [2602.04449] What's in a Benchmark? The Case of SWE-Bench in ... · PlanBench: An Extensible Benchmark for Evaluating Large ... - arXiv · [2407.12844] metabench -- A Sparse Benchmark of Reasoning and ... · PBEBench: A Multi-Step Programming by Examples Reasoning ... · [2602.14337] LongCLI-Bench: A Preliminary Benchmark and ... - arXiv · A comparison of Human, GPT-3.5, and GPT-4 Performance in ... - arXiv · Challenges and Paths Towards AI for Software Engineering · Advances and Challenges in Foundation Agents: From Brain-Inspired  Intelligence to Evolutionary, Collaborative, and Safe Systems · DeepSeek-V3 Technical Report · Survey on Evaluation of LLM-based Agents · Generative AI Act II: Test Time Scaling Drives Cognition Engineering · Rethinking Memory in AI: Taxonomy, Operations, Topics, and Future  Directions · Command A: An Enterprise-Ready Large Language Model · Learning to Think: Information-Theoretic Reinforcement Fine-Tuning for  LLMs · ProgramBench: Can Language Models Rebuild Programs From Scratch? · SWE-CI: Evaluating Agent Capabilities in Maintaining Codebases via Continuous Integration · SWE-PolyBench: A multi-language benchmark for repository level  evaluation of coding agents · Hybrid-Gym: Training Coding Agents to Generalize Across Tasks · ProjDevBench: Benchmarking AI Coding Agents on End-to-End Project Development · FeatureBench: Benchmarking Agentic Coding for Complex Feature Development · SWE-Compass: Towards Unified Evaluation of Agentic Coding Abilities for Large Language Models · ProjectEval: A Benchmark for Programming Agents Automated Evaluation on  Project-Level Code Generation · Commit0: Library Generation from Scratch - arXiv · Effective Strategies for Asynchronous Software Engineering Agents · Training Versatile Coding Agents in Synthetic Environments - arXiv · OptunaHub: A Platform for Black-Box Optimization - arXiv · Benchmark-Driven Evolution of a Production AI Agent from Rust to ... · Refactoring Codebases through Library Design - arXiv · FeatureBench: Benchmarking Agentic Coding for Complex Feature ... · DevBench: A Comprehensive Benchmark for Software Development · Towards Realistic Project-Level Code Generation via Multi-Agent ... · A Systematic Investigation of Position Bias in Pairwise Comparative ... · A Survey of Benchmarks for Code Large Language Models and ... · A Systematic Study of Position Bias in LLM-as-a-Judge - arXiv · TestEval: Benchmarking Large Language Models for Test Case ...
+> **Read 1 Paper**
+> 2605.03546v1
+
+<alphaxiv-thinking-title title="Looking up ProgramBench" />
+
+<alphaxiv-thinking-title title="Reading ProgramBench paper" />
+
+<alphaxiv-thinking-title title="Discovering related benchmarks" />
+
+<alphaxiv-thinking-title title="Finding more related benchmarks" />
+
+<alphaxiv-thinking-title title="Looking up key referenced benchmarks" />
+
+<alphaxiv-thinking-title title="Composing final response" />
+
+Here's a comprehensive breakdown of all the most relevant benchmarks to **ProgramBench** — organized by how closely they relate to the core skills it tests.
+
+---
+
+## 🧠 What Does ProgramBench Test?
+
+Before diving in, let's build a mental model. ProgramBench is like a **"reverse engineering from behavior"** challenge:
+
+> Given only an **executable binary + its docs**, an agent must rebuild the entire program from scratch — the architecture, the files, the build system — and produce something behaviorally equivalent.
+
+The core skills tested are:
+- **Software architecture** decisions (what modules, what files)
+- **Exploratory probing** of the binary to discover edge-case behaviors
+- **Full-project code generation** (not just a function or a bug fix)
+- **Build system & dependency management**
+- **Iterative write-compile-debug cycles**
+
+[ProgramBench Overview](https://alphaxiv.org/abs/2605.03546v1?page=1)
+
+---
+
+## 📊 Related Benchmarks — Organized by Relevance
+
+### 🥇 Tier 1: Closest Relatives (Build from Scratch)
+
+These benchmarks share the hardest overlap with ProgramBench — they require generating *new code*, not patching existing code.
+
+| Paper | What It Tests | Key Similarity to ProgramBench |
+|---|---|---|
+| [Commit0: Library Generation from Scratch](https://arxiv.org/abs/2412.01769v1) | Implement all functions/classes in 54 Python libraries (skeleton provided) | Same "build from scratch" paradigm; agents fill implementations, tested against test suites |
+| [DevBench: A Comprehensive Benchmark for Software Development](https://arxiv.org/abs/2403.08604v2) | Build full projects from PRDs and UML diagrams | Multi-file project generation; specification → code pipeline |
+| [ProjDevBench](https://arxiv.org/abs/2602.01655) | End-to-end project development from simple prompts | Evaluates full codebase generation; bridges issue-fixing and ProgramBench's build-from-scratch |
+| [ProjectEval](https://arxiv.org/abs/2503.07010) | Project-level code generation evaluated automatically | Tests agents on real-world project complexity |
+
+> **Key distinction**: Unlike Commit0 and DevBench, ProgramBench never shows the agent a skeleton or prescribes the structure — the agent must decide its own architecture from scratch. [Key Distinction](https://alphaxiv.org/abs/2605.03546v1?page=11)
+
+---
+
+### 🥈 Tier 2: Issue Resolution & Bug Fixing (Complementary Skills)
+
+These test a different but deeply related skill — **understanding and modifying existing codebases**. Mastering these builds the code comprehension ability needed for ProgramBench's exploratory probing.
+
+| Paper | What It Tests | Key Similarity |
+|---|---|---|
+| [SWE-bench](https://arxiv.org/abs/2310.06770) | Resolve real GitHub issues (bug fixes, features) in existing repos | The most widely used coding benchmark; teaches codebase navigation |
+| [SWE-PolyBench](https://arxiv.org/abs/2504.08703) | Multi-language version of SWE-bench (beyond Python) | Builds language-agnostic debugging skills crucial for ProgramBench's polyglot programs |
+| [SWE-CI](https://arxiv.org/abs/2603.03823) | Maintaining codebases via CI pipelines | Teaches iterative development loops — exactly what ProgramBench requires |
+| [SWE Atlas](https://arxiv.org/abs/2605.08366) | Q&A, test writing, and refactoring on real codebases | Test-writing skill directly maps to generating behavioral probes in ProgramBench |
+| [SWE Context Bench](https://arxiv.org/abs/2602.08316) | How well agents use context from large codebases | Context management is critical when exploring complex programs |
+
+---
+
+### 🥉 Tier 3: Feature Development & Complex Coding (Scaling Up Complexity)
+
+These benchmarks sit between single-function generation and full-project rebuilding — great for developing the **iterative development mindset**.
+
+| Paper | What It Tests | Key Similarity |
+|---|---|---|
+| [FeatureBench](https://arxiv.org/abs/2602.10975) | Implement complex features in existing codebases | Multi-step, multi-file changes; builds up to full-project thinking |
+| [Hybrid-Gym](https://arxiv.org/abs/2602.16819) | Agents solving diverse and complex real-world coding tasks | Tests generalization across task types, not just GitHub issues |
+| [OmniCode](https://arxiv.org/abs/2602.02262) | End-to-end SE agent evaluation across many task types | Broad coverage of SE skills |
+| [CoCo-Bench](https://arxiv.org/abs/2504.20673) | Multi-task LLM evaluation across code generation, maintenance | Comprehensive skill coverage: generation, debugging, comprehension |
+| [AInsteinBench](https://arxiv.org/abs/2512.21373) | Coding agents operating in scientific software repos | High-complexity, domain-rich repos — similar to ProgramBench's FFmpeg/SQLite tasks |
+
+---
+
+### 🔬 Tier 4: Holistic & Meta Evaluation
+
+These help you understand *what dimensions* of ability are being tested and how to systematically evaluate agent progress.
+
+| Paper | What It Tests | Key Similarity |
+|---|---|---|
+| [SWE-Compass](https://arxiv.org/abs/2511.05459) | Unified evaluation of agentic coding across many task types | Helps map which skills transfer to ProgramBench |
+| [ProjDevBench](https://arxiv.org/abs/2602.01655) | Full-cycle project development from prompts | Most aligned with the spirit of ProgramBench |
+
+---
+
+## 🧭 A Learning Roadmap
+
+Think of it like **climbing a mountain** — here's the order to tackle benchmarks to build up to ProgramBench performance:
+
+1. **Start with SWE-bench** → Learn to navigate real codebases and fix issues
+2. **Add SWE-PolyBench / SWE-CI** → Extend to multi-language and CI-driven iteration
+3. **Try FeatureBench / Hybrid-Gym** → Practice multi-step, multi-file development
+4. **Graduate to Commit0 / DevBench** → Full from-scratch generation with given structure
+5. **Attempt ProgramBench** → No scaffolding, no structure — just behavior to reverse-engineer
+
+Each step builds the skills (code comprehension → iterative debugging → architecture decisions → exploratory probing) that culminate in ProgramBench's demands. [Skills Required](https://alphaxiv.org/abs/2605.03546v1?page=11)
+
+## User
+
+so my idea regarding doing better uniquely on the programbench compared to every other effort so far is to treat teh programbench as big problem and and other close benchmarks as its subproblems which have established ways/methods to top those benches we can utilize them to reach on top of programbench
+
+## Aurelle
+
+> The user has an interesting research strategy idea: treat ProgramBench as a "meta-problem" composed of sub-problems, where each sub-problem corresponds to a related benchmark (SWE-bench, Commit0, DevBench, etc.) that already has established SOTA methods. By combining/composing those SOTA methods, they aim to reach the top of ProgramBench.
+> 
+> This is a genuinely insightful idea. Let me think through this carefully and provide a thorough analysis.
+> 
+> The core insight is:
+> - ProgramBench = f(sub-skill1, sub-skill2, sub-skill3, ...)
+> 
+> 
+> - Each sub-skill has its own benchmark with SOTA methods already established
+> - If I can decompose ProgramBench into those constituent sub-skills and apply the best-performing methods for each one, I should be able to achieve SOTA on ProgramBench itself
+> 
+> Now I'm mapping out what these sub-problems actually are: program exploration and behavioral probing to understand what the binary does, architecture and software design decisions for structuring the codebase, code generation from scratch using methods from Commit0 and DevBench, build system and dependency management, and iterative debugging and compilation cycles.
+> 
+> Continuing with the decomposition, I see this as a hierarchical approach where ProgramBench breaks down into distinct phases: first understanding the specification through binary probing similar to fuzzing and program synthesis techniques, then planning the architecture using design documents and structural approaches, followed by the actual implementation phase, and finally handling the build and dependency setup.
+> 
+> The real insight here is that each phase already has established SOTA methods from related benchmarks—we're essentially composing these existing solutions together. This is elegant because it's modular and leverages prior research, but it introduces real challenges around how these components interface with each other, how errors in early phases cascade downstream, and whether the decomposition itself cleanly separates concerns. Let me map out what concrete methods could handle each sub-problem, starting with behavioral probing to understand what the executable actually does. I've got a solid decomposition strategy here. Now I need to flesh out each sub-problem clearly, map them to relevant benchmarks and state-of-the-art methods, and identify the key design challenges that would make this approach work end-to-end.
+
+This is a genuinely sharp research strategy — essentially a **hierarchical decomposition** approach where ProgramBench is the meta-problem and the sub-benchmarks are its constituent sub-problems. Let me break this down rigorously.
+
+---
+
+## 🧩 The Core Thesis
+
+The key insight is that ProgramBench isn't one skill — it's a **pipeline of distinct sub-skills executed sequentially**. Each stage of that pipeline already has a corresponding benchmark with established SOTA methods. If the stages are identified correctly and the interfaces between them are designed well, you can compose SOTA methods to reach the top of ProgramBench.
+
+Formally, think of it as:
+
+$$\text{ProgramBench Score} = f(\text{Probe}, \text{Plan}, \text{Implement}, \text{Build}, \text{Debug})$$
+
+Each of $f$'s arguments is a sub-problem with its own benchmark ecosystem.
+
+---
+
+## 🔬 The Decomposition: ProgramBench's Sub-Problems
+
+### Stage 1 — Behavioral Probing (Specification Discovery)
+**What it is:** Before writing a single line, the agent must *explore the binary* — run it with various flags, inputs, and edge cases to understand what it does. This is essentially **inductive program synthesis from I/O examples**.
+
+- **Closest benchmarks:** [PBEBench](https://arxiv.org/abs/2505.23126) (Programming by Examples), fuzzing literature
+- **Established methods:** Systematic CLI fuzzing, hypothesis-driven input generation, coverage-guided exploration
+- **What to borrow:** The structured exploration strategies from program synthesis — instead of random probing, use *hypothesis-driven* probing where the agent forms a model of the program and tests falsifying inputs
+
+> This stage is **unique to ProgramBench** — no other benchmark tests it at this scale — which is why it's the hardest blocker. Getting this right alone would be a significant contribution.
+
+---
+
+### Stage 2 — Architecture Planning (Software Design)
+**What it is:** Deciding *what files to create, what modules to define, what interfaces to expose* — before writing any implementation. This is the high-level design phase.
+
+- **Closest benchmarks:** [DevBench](https://arxiv.org/abs/2403.08604v2) (PRD + UML → code), [ProjectEval](https://arxiv.org/abs/2503.07010)
+- **Established methods:** PRD generation, UML-guided decomposition, multi-agent planning loops
+- **What to borrow:** DevBench's approach of generating a *structured specification document* (architecture design doc) before touching implementation code. For ProgramBench, this document is generated from the probing outputs of Stage 1, not from a human-written PRD.
+
+---
+
+### Stage 3 — Skeleton Implementation (Fill in the Code)
+**What it is:** Given the architecture plan, actually write all the code across all files. This is where the bulk of token generation happens.
+
+- **Closest benchmarks:** [Commit0](https://arxiv.org/abs/2412.01769v1) (fill in Python library implementations), [ProjDevBench](https://arxiv.org/abs/2602.01655)
+- **Established methods:** Commit0's SOTA agents (SWE-agent, OpenHands-style) that work file-by-file with test feedback; top Commit0 methods use **repository-aware generation** where the agent reads its own partial implementation before writing the next file
+- **What to borrow:** The iterative, test-driven generation loop from Commit0 — write → compile → check partial behavior → revise
+
+---
+
+### Stage 4 — Build System & Dependency Resolution
+**What it is:** Writing `CMakeLists.txt`, `Cargo.toml`, `go.mod`, `Makefile`, etc., and correctly identifying which third-party libraries to use.
+
+- **Closest benchmarks:** Environment setup benchmarks (Bogin et al., Eliseeva et al. — cited in ProgramBench's related work), [SWE-CI](https://arxiv.org/abs/2603.03823)
+- **Established methods:** Dependency inference from code content, build script generation agents
+- **What to borrow:** SWE-CI's methods for maintaining build integrity under continuous changes — this maps directly to Stage 4 since the build script must stay consistent as implementation evolves across Stage 3 and Stage 5
+
+---
+
+### Stage 5 — Behavioral Debugging (Write-Compile-Debug Loop)
+**What it is:** Running the agent's own solution against the behavioral tests, finding discrepancies, and fixing them. This is the most similar stage to traditional SWE-bench.
+
+- **Closest benchmarks:** [SWE-bench](https://arxiv.org/abs/2310.06770), [SWE-PolyBench](https://arxiv.org/abs/2504.08703), [FeatureBench](https://arxiv.org/abs/2602.10975), [Hybrid-Gym](https://arxiv.org/abs/2602.16819)
+- **Established methods:** Agentless (localization → edit → verify), Moatless Tools, SWE-agent's shell-based interaction, fault localization + patch generation
+- **What to borrow:** SWE-PolyBench's multi-language debugging strategies since ProgramBench has programs in Go, Rust, C, Lua, etc. — Python-only SWE-bench methods won't transfer directly
+
+---
+
+## 🗺️ The Full Pipeline Vision
+
+```
+Binary + Docs
+      │
+      ▼
+┌─────────────┐
+│  Stage 1    │  ← PBEBench methods: structured I/O probing
+│  PROBE      │    → Produces: behavioral spec (I/O catalog)
+└──────┬──────┘
+       │
+       ▼
+┌─────────────┐
+│  Stage 2    │  ← DevBench methods: PRD/architecture generation
+│  PLAN       │    → Produces: architecture doc (files, modules, interfaces)
+└──────┬──────┘
+       │
+       ▼
+┌─────────────┐
+│  Stage 3    │  ← Commit0 methods: file-by-file implementation
+│  IMPLEMENT  │    → Produces: raw codebase
+└──────┬──────┘
+       │
+       ▼
+┌─────────────┐
+│  Stage 4    │  ← SWE-CI methods: build script + dependency resolution
+│  BUILD      │    → Produces: compilable/runnable solution
+└──────┬──────┘
+       │
+       ▼
+┌─────────────┐
+│  Stage 5    │  ← SWE-bench/SWE-PolyBench methods: behavioral debugging
+│  DEBUG      │    → Produces: behaviorally equivalent program
+└─────────────┘
+```
+
+The key design insight is that **each stage's output is the next stage's input** — so the interfaces between stages are just as important as the methods within each stage.
+
+---
+
+## ⚠️ The Hard Design Challenges You Need to Solve
+
+This strategy is powerful but has non-trivial engineering challenges:
+
+1. **Error Propagation:** A bad Stage 1 (missed behaviors) will cascade — Stage 5 can't debug what Stage 1 never discovered. You need a **feedback loop** from Stage 5 back to Stage 1 (if a test fails, go probe the binary more on that input).
+
+2. **Interface Design:** The "behavioral spec" produced by Stage 1 needs to be in a format that Stage 2's architecture planner can consume. This format needs to be defined carefully — probably structured JSON or a domain-specific schema.
+
+3. **Stage 3–4 Ordering:** Unlike a clean pipeline, implementation and build management are tightly coupled — you can't fully separate them. Consider **interleaving** Stage 3 and Stage 4, similar to how a human developer writes code and updates their `Makefile` simultaneously.
+
+4. **Multi-language Generalization:** Most existing SOTA methods (especially for Stage 5) are Python-centric. ProgramBench has Rust, Go, C, Lua, etc. You'll need methods from [SWE-PolyBench](https://arxiv.org/abs/2504.08703) to generalize.
+
+5. **Stage 2 Novelty:** There's no existing benchmark that trains an agent to design architecture *from observed binary behavior* — this stage has no direct analog and may need new techniques beyond what DevBench's methods offer.
+
+---
+
+## 💡 Why This Strategy Has a Real Edge
+
+Current SOTA on ProgramBench (best model passes 95% of tests on only **3% of tasks**) fails largely because models treat it as a **single-shot generation problem** — they write one big file and don't iterate.
+
+> "GPT 5.4 averages just 1.2 file modifications per trajectory, with 39.5% of trajectories performing zero modifications to any existing files." [Model Behavior](https://alphaxiv.org/abs/2605.03546v1?page=11)
+
+Your decomposition strategy directly attacks this failure mode — by forcing structured phases, you guarantee the agent does probing, planning, and debugging as separate deliberate steps rather than collapsing them into a single generation pass. The sub-benchmark methods give you proven techniques for each phase, and the composition gives you something no single benchmark's SOTA agent was designed to do.
