@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>program-benchmaxxing · Research</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-zinc-950 text-zinc-200">
+  <div class="max-w-7xl mx-auto">
+    <!-- Header -->
+    <header class="flex items-center justify-between px-8 py-6 border-b border-zinc-800">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 bg-white rounded-full flex items-center justify-center">
+          <span class="text-zinc-950 font-mono text-sm font-bold">PB</span>
+        </div>
+        <div>
+          <div class="font-semibold text-xl tracking-tight">program-benchmaxxing</div>
+          <div class="text-xs text-zinc-500 -mt-0.5">ProgramBench research</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-4 text-sm">
+        <a href="https://github.com/Ash-Blanc/program-benchmaxxing" class="hover:text-white transition-colors">GitHub</a>
+        <a href="#qa" class="hover:text-white transition-colors">Q&A</a>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <div class="px-8 pt-16 pb-12">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900 text-xs tracking-[2px] mb-4">RESEARCH PROJECT</div>
+        <h1 class="text-6xl font-semibold tracking-tighter leading-none mb-4">
+          Rebuilding programs<br>from behavior alone.
+        </h1>
+        <p class="text-xl text-zinc-400 max-w-md">
+          Treating ProgramBench as a composite problem: probe → spec → plan → implement → repair.
+        </p>
+      </div>
+    </div>
+
+    <!-- Thesis -->
+    <div class="px-8 pb-16">
+      <div class="max-w-3xl border-l-2 border-zinc-700 pl-6">
+        <p class="text-lg text-zinc-300">
+          Under the standard mini-SWE-agent scaffold, benchmark-conditioned model routing and 
+          explicit behavioral-spec reconstruction improve ProgramBench performance.
+        </p>
+      </div>
+    </div>
+
+    <!-- Pipeline -->
+    <div class="px-8 pb-16">
+      <h2 class="text-sm uppercase tracking-[3px] text-zinc-500 mb-4">The Pipeline</h2>
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
+          <div class="text-emerald-400 text-xs mb-1">01</div>
+          <div class="font-medium mb-1">Probe</div>
+          <div class="text-sm text-zinc-400">Behavioral exploration of the binary</div>
+        </div>
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
+          <div class="text-emerald-400 text-xs mb-1">02</div>
+          <div class="font-medium mb-1">Spec</div>
+          <div class="text-sm text-zinc-400">Evidence-grounded behavior claims</div>
+        </div>
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
+          <div class="text-emerald-400 text-xs mb-1">03</div>
+          <div class="font-medium mb-1">Plan</div>
+          <div class="text-sm text-zinc-400">Architecture from observed behavior</div>
+        </div>
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
+          <div class="text-emerald-400 text-xs mb-1">04</div>
+          <div class="font-medium mb-1">Implement</div>
+          <div class="text-sm text-zinc-400">File-by-file code generation</div>
+        </div>
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
+          <div class="text-emerald-400 text-xs mb-1">05</div>
+          <div class="font-medium mb-1">Build + Repair</div>
+          <div class="text-sm text-zinc-400">Iterative debugging loop</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ProgramSpec IR -->
+    <div class="px-8 pb-16">
+      <div class="max-w-3xl">
+        <h2 class="text-sm uppercase tracking-[3px] text-zinc-500 mb-3">The Core Artifact</h2>
+        <h3 class="text-3xl font-semibold tracking-tight mb-4">ProgramSpec IR</h3>
+        <p class="text-zinc-400 mb-6">
+          A strongly-typed intermediate representation that carries evidence-backed knowledge 
+          between every stage. Every behavior claim is grounded in actual execution traces 
+          (command, stdout, stderr, exit code). This makes the system modular, verifiable, 
+          and capable of backtracking when assumptions fail.
+        </p>
+        <div class="text-xs text-zinc-500">
+          Think of it as the LLVM IR for agentic code synthesis.
+        </div>
+      </div>
+    </div>
+
+    <!-- Q&A Panel -->
+    <div id="qa" class="px-8 pb-20">
+      <div class="flex items-end justify-between mb-6">
+        <div>
+          <h2 class="text-sm uppercase tracking-[3px] text-zinc-500">Research Q&A</h2>
+          <p class="text-3xl font-semibold tracking-tight">Questions &amp; Answers</p>
+        </div>
+        <button onclick="showAddQuestionModal()" 
+                class="text-sm px-4 py-2 bg-zinc-800 hover:bg-zinc-700 rounded-xl transition-colors">
+          + Suggest question
+        </button>
+      </div>
+
+      <div id="qa-list" class="space-y-3 max-w-4xl">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Question Modal -->
+  <div id="modal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-50">
+    <div class="bg-zinc-900 border border-zinc-700 rounded-3xl p-6 w-full max-w-md mx-4">
+      <h3 class="font-semibold mb-4">Suggest a new question</h3>
+      <textarea id="new-question" rows="3" placeholder="What would you like to know?"
+                class="w-full bg-zinc-950 border border-zinc-700 rounded-2xl p-4 text-sm focus:outline-none focus:border-zinc-500"></textarea>
+      <div class="flex gap-3 mt-4">
+        <button onclick="hideModal()" 
+                class="flex-1 py-2.5 rounded-2xl border border-zinc-700 hover:bg-zinc-800 transition-colors">Cancel</button>
+        <button onclick="submitQuestion()" 
+                class="flex-1 py-2.5 rounded-2xl bg-white text-zinc-950 font-medium">Submit</button>
+      </div>
+      <p class="text-[10px] text-zinc-500 mt-4 text-center">This will be reviewed and added to the research log.</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

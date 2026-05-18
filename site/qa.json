@@ -1,0 +1,26 @@
+[
+  {
+    "q": "What is ProgramBench in simple terms?",
+    "a": "ProgramBench gives you a compiled binary + documentation and asks you to write new source code from scratch that behaves exactly the same. You can only observe the program by running it — no source code or decompilation is allowed. It's essentially reverse-engineering via behavioral observation."
+  },
+  {
+    "q": "Why is ProgramBench so difficult compared to other coding benchmarks?",
+    "a": "Most benchmarks either give you a partial codebase to fix or a clear specification to implement. ProgramBench gives you neither. You must discover behavior through exploration, invent architecture, write multi-file code, set up build systems, and iterate until behavior matches — all without ever seeing the original source."
+  },
+  {
+    "q": "What is the main research strategy for this project?",
+    "a": "Treat ProgramBench as a meta-problem composed of sub-problems. Each sub-problem maps to an existing benchmark with proven SOTA methods (SWE-bench for repair, Commit0 for implementation, DevBench for planning, PBEBench for probing). By composing these methods through a structured pipeline, we aim to outperform single-pass agents."
+  },
+  {
+    "q": "What is the ProgramSpec IR?",
+    "a": "ProgramSpec is the central Intermediate Representation — a strongly-typed Pydantic model that carries evidence-grounded knowledge between pipeline stages. Every behavior claim must be backed by actual execution traces. This allows stages to verify, backtrack, and stay modular instead of relying on vague prompt chaining."
+  },
+  {
+    "q": "What are the pros and cons of targeting the top of ProgramBench?",
+    "a": "Pros: High credibility, forces genuine capability gains, clean research narrative, and reusable infrastructure. Cons: Extremely hard (current SOTA ~3%), expensive iteration, narrow evaluation surface, and potential leaderboard skepticism around multi-stage agents. The real value lies in the forced development of a robust, evidence-based agent architecture."
+  },
+  {
+    "q": "How does the pipeline work?",
+    "a": "The pipeline has five stages: (1) Probe — systematic behavioral exploration, (2) Spec — convert observations into structured claims, (3) Plan — generate architecture from behavior, (4) Implement — write the code, (5) Build + Repair — iterative debugging. Each stage's output becomes the next stage's input via the ProgramSpec IR."
+  }
+]
