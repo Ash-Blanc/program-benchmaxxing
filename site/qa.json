@@ -22,5 +22,13 @@
   {
     "q": "How does the pipeline work?",
     "a": "The pipeline has five stages: (1) Probe — systematic behavioral exploration, (2) Spec — convert observations into structured claims, (3) Plan — generate architecture from behavior, (4) Implement — write the code, (5) Build + Repair — iterative debugging. Each stage's output becomes the next stage's input via the ProgramSpec IR."
+  },
+  {
+    "q": "What are the real benefits of working on this project?",
+    "a": "Beyond leaderboard position, the project forces development of a modular, evidence-grounded agent architecture. The ProgramSpec IR and stage decomposition are reusable for binary-to-library synthesis, legacy modernization, and general autonomous engineering agents."
+  },
+  {
+    "q": "What does 'IR' stand for in this context?",
+    "a": "IR stands for Intermediate Representation. ProgramSpec acts like the LLVM IR or compiler AST for agentic code synthesis — a canonical, typed data structure that all pipeline stages read from and write to."
   }
 ]

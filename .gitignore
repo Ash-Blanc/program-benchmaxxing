@@ -2,7 +2,6 @@
 __pycache__/
 *.py[cod]
 .venv/
-.env
 
 # Logs/runs
 runs/
@@ -11,9 +10,10 @@ logs/
 
 # OS/editor
 .DS_Store
-.vscode/
 .idea/
 
 # ProgramBench artifacts
 *.tar.gz
 *.zip
+config.bat
+node_modules
